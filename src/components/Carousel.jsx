@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import classNames from "classnames";
 import { Left, Right } from "neetoicons";
@@ -16,6 +16,12 @@ const Carousel = ({ imageUrls, title }) => {
       prevIndex => (prevIndex - 1 + imageUrls.length) % imageUrls.length
     );
   };
+
+  useEffect(() => {
+    const timerId = setInterval(handleNext, 3000);
+
+    return () => clearInterval(timerId);
+  }, []);
 
   return (
     <div className="flex flex-col items-center">

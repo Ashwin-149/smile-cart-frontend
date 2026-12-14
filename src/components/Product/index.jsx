@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 
 import productsApi from "apis/products";
-import { PageNotFound, Header, PageLoader } from "components/commons/index";
+import {
+  PageNotFound,
+  Header,
+  PageLoader,
+  AddToCart,
+} from "components/commons/index";
 import { Typography } from "neetoui";
 import { append, isNotNil } from "ramda";
 import { useParams } from "react-router-dom";
@@ -63,6 +68,7 @@ const Product = () => {
           <Typography className="font-semibold text-green-600">
             {discountPercentage}% off
           </Typography>
+          <AddToCart {...{ slug }} />
         </div>
       </div>
     </>

@@ -13,7 +13,7 @@ import PriceCard from "./PriceCard";
 import ProductCard from "./ProductCard";
 
 const Cart = () => {
-  const t = useTranslation();
+  const { t } = useTranslation();
 
   const slugs = useCartItemsStore(store => keys(store.cartItems));
   const { data: products = [], isLoading } = useFetchCartProducts(slugs);

@@ -74,7 +74,7 @@ const Checkout = () => {
       clearCart();
       clearTimeout(timerRef.current);
     } else {
-      history.goBack;
+      history.goBack();
     }
   };
 
